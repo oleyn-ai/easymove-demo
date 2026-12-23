@@ -658,3 +658,11 @@ body.sharp .legend i[style*="border-radius:99"]{border-radius:999px!important}
   .page-hd .acts{max-width:100%;min-width:0}
   .content select,.content .select{max-width:100%;min-width:0}
 }
+
+/* Real phones: the browser's address bar and bottom bar make 100vh taller than the visible area (100dvh).
+   The original layout centred the app in 100vh, which left an empty band above it on iPhone Safari and
+   Android Chrome. Size the page to the visible area and pin the app to the top. */
+@media (max-width:520px){
+  .presenter{min-height:100vh;min-height:100dvh}
+  .stage{align-items:flex-start;justify-content:flex-start}
+}
