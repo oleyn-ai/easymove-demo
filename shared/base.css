@@ -602,3 +602,59 @@ body.sharp svg rect{rx:0;ry:0}
 body.sharp .live-dot,body.sharp .pill::before,body.sharp .rdot>i,body.sharp .tl-item .tl-dot,body.sharp .ripple,
 body.sharp .ao-sw,body.sharp .at-dot,body.sharp .at-dun .d,body.sharp .ao-call .ring,body.sharp .ao-call .ring.on::after,
 body.sharp .legend i[style*="border-radius:99"]{border-radius:999px!important}
+
+/* ---------- Phone fixes (EasyMove demo, 23 Dec 2026) ---------- */
+
+/* iPhone Safari zooms into any field under 16px and stays zoomed: keep fields at 16px on phones */
+@media (max-width:860px){
+  .input,.select,.textarea,.input.lg,.select.lg,.input.sm,.select.sm{font-size:16px}
+  input[type=text],input[type=search],input[type=tel],input[type=email],input[type=number],input:not([type]),textarea{font-size:16px}
+  .phone-screen input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.phone-screen textarea,.phone-screen select{font-size:16px!important}
+  .phone-screen .otp input{font-size:22px!important}
+  .otp input{font-size:22px}
+}
+
+/* Guide button: a slim 20px handle on the right edge, inside the page margin, clear of tab bars and bottom action buttons,
+   and still reachable (as a close tab on the left) while the guide panel is open */
+@media (max-width:860px){
+  .guide-toggle{top:44%;bottom:auto;right:0;z-index:450}
+  .guide-toggle .dock-btn{width:20px;height:52px;padding:0 0 0 2px;justify-content:center;gap:0;font-size:0;border-radius:10px 0 0 10px;box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+  .guide-toggle .dock-btn>svg{width:13px;height:13px;flex:0 0 auto}
+  .presenter.show-guide .guide{width:min(340px,calc(100vw - 48px))}
+  .presenter.show-guide .guide-toggle{right:auto;left:0}
+  .presenter.show-guide .guide-toggle .dock-btn{padding:0 2px 0 0;border-radius:0 10px 10px 0}
+}
+
+/* The guide's Mobile app / Web panel / Recipient switch fits the panel on every screen without scrolling */
+.guide .seg.block>button{padding:0 6px;gap:0;min-width:0}
+.guide .seg.block>button>svg{display:none}
+
+
+/* Top bar on phones: the account chip shows only the initials, so nothing runs past the screen edge */
+@media (max-width:640px){
+  .user-chip{padding:0 5px;gap:0}
+  .user-chip>.col,.user-chip>svg{display:none}
+  .topbar{gap:8px}
+  .topbar .search{flex:1 1 auto;min-width:0}
+}
+
+/* iPhone notch and home bar: keep app content inside the safe area */
+@media (max-width:520px){
+  .phone-screen{background:#fff}
+  .phone-screen>.scr{top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)}
+}
+@media (max-width:1000px){
+  .topbar,.content{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+}
+
+/* Web panel and admin "Screens" button on phones: a round icon button that sits in the empty right end
+   of the top bar instead of floating over the page; its menu opens downwards */
+@media (max-width:640px){
+  .topbar{padding-right:max(68px,calc(56px + env(safe-area-inset-right)));padding-top:env(safe-area-inset-top);height:calc(64px + env(safe-area-inset-top))}
+  .web-dock{top:calc(10px + env(safe-area-inset-top));bottom:auto;right:max(12px,env(safe-area-inset-right));flex-direction:column-reverse}
+  .web-dock .dock-btn{width:44px;height:44px;padding:0;justify-content:center;gap:0;font-size:0;box-shadow:none}
+  .dock-panel{width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 84px)}
+  /* dropdowns never run wider than the screen (they size to their longest option) */
+  .page-hd .acts{max-width:100%;min-width:0}
+  .content select,.content .select{max-width:100%;min-width:0}
+}
